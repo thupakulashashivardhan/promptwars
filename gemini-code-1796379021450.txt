@@ -1,0 +1,11 @@
+pathfinder-ai/
+├── index.html          # Semantic HTML5 shell, ARIA landmarks, strict CSP
+├── README.md           # Documentation & GitHub Pages setup guide
+├── css/
+│   └── styles.css      # WCAG 2.1 AA design tokens, responsive grid, focus states
+└── js/
+    ├── security.js     # XSS sanitization, input clamping, safe DOM helpers
+    ├── data.js         # Career tracks, salary benchmarks (INR/USD), question bank
+    ├── engines.js      # Roadmap, ATS Resume Analyzer & STAR Interview engines
+    ├── tests.js        # 13-assertion automated unit & integration test suite
+    └── app.js          # State management, persistence, ARIA tabs & UI renderer

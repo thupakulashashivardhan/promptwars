@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';"
+  />
+  <meta name="description" content="PathFinder AI — Accessible, deterministic AI Career Co-Pilot for roadmaps, ATS resume analysis, STAR interview practice, and role salary intelligence." />
+  <title>PathFinder AI — Career Co-Pilot & Readiness Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#main-content" class="brand" aria-label="PathFinder AI Home">
+        <span class="brand-badge" aria-hidden="true">PF</span>
+        <span>PathFinder <strong>AI</strong></span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="main-nav">
+        <a href="#workspace">Career Suite</a>
+        <a href="#explorer">Salary Explorer</a>
+        <button type="button" id="btn-export-report" class="btn btn-outline btn-sm">
+          Export JSON Report
+        </button>
+        <button type="button" id="btn-run-tests" class="btn btn-test btn-sm" aria-label="Run automated self-test suite">
+          Tests: <span id="test-badge-status">Running…</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero & Readiness Overview -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">AI Career Intelligence & Readiness Suite</p>
+          <h1 id="hero-heading">Turn your current skills into a verified career roadmap.</h1>
+          <p class="hero-lead">
+            Generate milestone-tracked learning roadmaps, audit your resume against real ATS skill keywords, practice STAR behavioral interviews, and benchmark India (LPA) & Global (USD) salaries.
+          </p>
+          <div class="hero-actions">
+            <a href="#workspace" class="btn btn-primary">Launch Career Co-Pilot</a>
+            <button type="button" id="btn-reset-progress" class="btn btn-outline">Reset Saved Progress</button>
+          </div>
+        </div>
+
+        <aside class="readiness-card" aria-labelledby="readiness-heading">
+          <h2 id="readiness-heading">Live Career Readiness Index</h2>
+          <div class="readiness-score-row">
+            <span id="overall-readiness-score" class="big-score">0%</span>
+            <span id="overall-readiness-label" class="status-pill">Getting Started</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar" aria-label="Overall career readiness percentage">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+          <ul class="readiness-breakdown">
+            <li><span>Roadmap Milestones</span><strong id="metric-roadmap">0 / 0 Done</strong></li>
+            <li><span>ATS Resume Match</span><strong id="metric-resume">Not Evaluated</strong></li>
+            <li><span>Interview Readiness</span><strong id="metric-interview">Not Evaluated</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Career Suite -->
+    <section id="workspace" class="section" aria-labelledby="workspace-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="workspace-heading">Interactive AI Career Workspace</h2>
+          <p>Switch between modules using mouse or Left/Right arrow keys. All progress persists automatically.</p>
+        </div>
+
+        <div class="tablist" role="tablist" aria-label="Career Co-Pilot Tools">
+          <button
+            type="button"
+            role="tab"
+            id="tab-roadmap"
+            aria-selected="true"
+            aria-controls="panel-roadmap"
+            tabindex="0"
+            class="tab-btn active"
+          >
+            1. Career Roadmap
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-resume"
+            aria-selected="false"
+            aria-controls="panel-resume"
+            tabindex="-1"
+            class="tab-btn"
+          >
+            2. ATS Resume Analyzer
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-interview"
+            aria-selected="false"
+            aria-controls="panel-interview"
+            tabindex="-1"
+            class="tab-btn"
+          >
+            3. Mock Interview Coach
+          </button>
+        </div>
+
+        <!-- PANEL 1: ROADMAP GENERATOR -->
+        <div id="panel-roadmap" role="tabpanel" aria-labelledby="tab-roadmap" class="tab-panel">
+          <form id="roadmap-form" class="control-grid" novalidate>
+            <div class="field">
+              <label for="input-current-bg">Current Background / Major</label>
+              <input id="input-current-bg" name="currentBg" type="text" maxlength="100" value="1st Year B.Tech CSE Student" required />
+            </div>
+            <div class="field">
+              <label for="select-target-role">Target Career Track</label>
+              <select id="select-target-role" name="targetRole"></select>
+            </div>
+            <div class="field">
+              <label for="select-hours">Weekly Study Commitment</label>
+              <select id="select-hours" name="weeklyHours">
+                <option value="6">6 hrs / week (Balanced)</option>
+                <option value="12" selected>12 hrs / week (Accelerated)</option>
+                <option value="20">20 hrs / week (Intensive)</option>
+              </select>
+            </div>
+            <div class="field field-submit">
+              <button type="submit" class="btn btn-primary full-width">Generate Roadmap</button>
+            </div>
+          </form>
+
+          <div id="roadmap-summary-banner" class="info-banner" aria-live="polite"></div>
+          <div id="roadmap-phases-container" class="phases-grid"></div>
+        </div>
+
+        <!-- PANEL 2: ATS RESUME & SKILL GAP ANALYZER -->
+        <div id="panel-resume" role="tabpanel" aria-labelledby="tab-resume" class="tab-panel" hidden>
+          <div class="toolbar-row">
+            <p class="helper-text">Paste your resume summary/skills and a target job description to detect ATS gaps.</p>
+            <button type="button" id="btn-load-sample-resume" class="btn btn-outline btn-sm">Load Sample Resume & JD</button>
+          </div>
+
+          <form id="resume-form" class="two-col-form" novalidate>
+            <div class="field">
+              <label for="textarea-resume">Your Resume Text / Skills</label>
+              <textarea id="textarea-resume" rows="7" maxlength="5000" placeholder="Paste your projects, technical skills, internships, and coursework..."></textarea>
+            </div>
+            <div class="field">
+              <label for="textarea-jd">Target Job Description (JD)</label>
+              <textarea id="textarea-jd" rows="7" maxlength="5000" placeholder="Paste the target role requirements and tech stack..."></textarea>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Analyze Skill Match</button>
+            </div>
+          </form>
+
+          <div id="resume-results-container" class="results-box" aria-live="polite"></div>
+        </div>
+
+        <!-- PANEL 3: MOCK INTERVIEW SIMULATOR -->
+        <div id="panel-interview" role="tabpanel" aria-labelledby="tab-interview" class="tab-panel" hidden>
+          <div class="interview-header-bar">
+            <div class="field inline-field">
+              <label for="select-interview-role">Interview Track</label>
+              <select id="select-interview-role"></select>
+            </div>
+            <div class="timer-box" aria-label="Practice response timer">
+              <span>Timer: <strong id="interview-timer">00:00</strong></span>
+              <button type="button" id="btn-toggle-timer" class="btn btn-outline btn-sm">Start Timer</button>
+            </div>
+          </div>
+
+          <article class="question-card" aria-labelledby="interview-q-title">
+            <div class="question-meta">
+              <span id="interview-q-category" class="tag">Behavioral / STAR</span>
+              <button type="button" id="btn-next-question" class="btn btn-outline btn-sm">Next Question →</button>
+            </div>
+            <h3 id="interview-q-title">Select a track to begin practicing.</h3>
+          </article>
+
+          <form id="interview-form" novalidate>
+            <div class="field">
+              <label for="textarea-interview-answer">Your STAR Response (Situation, Task, Action, Result)</label>
+              <textarea id="textarea-interview-answer" rows="6" maxlength="4000" placeholder="Describe the situation, your specific technical actions, and measurable outcomes (%, latency, users)..."></textarea>
+            </div>
+            <div class="button-row">
+              <button type="submit" class="btn btn-primary">Evaluate Answer</button>
+              <button type="button" id="btn-insert-star-template" class="btn btn-outline">Insert STAR Scaffold</button>
+            </div>
+          </form>
+
+          <div id="interview-feedback-container" class="results-box" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Role & Salary Explorer -->
+    <section id="explorer" class="section section-alt" aria-labelledby="explorer-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="explorer-heading">Role & Salary Intelligence Explorer</h2>
+          <p>Compare India (INR LPA) and Global (USD) compensation benchmarks and load any role into your roadmap.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter career roles by domain">
+          <button type="button" class="filter-btn active" data-filter="all">All Roles</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI & Data</button>
+          <button type="button" class="filter-btn" data-filter="engineering">Software Engineering</button>
+          <button type="button" class="filter-btn" data-filter="product">Product & Cloud</button>
+        </div>
+
+        <div id="roles-grid" class="roles-grid"></div>
+      </div>
+    </section>
+
+    <!-- Automated Verification Drawer -->
+    <section id="test-suite-section" class="section" aria-labelledby="tests-heading" hidden>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="tests-heading">Automated Unit & Integration Verification</h2>
+          <p>Deterministic self-checks covering XSS sanitization, roadmap math, ATS scoring, STAR rubric evaluation, and state persistence.</p>
+        </div>
+        <div id="test-results-list" class="test-results-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>PathFinder AI — Built with semantic HTML5, WCAG 2.1 AA accessibility, and modular ES6 architecture.</p>
+      <p>Zero external tracking • Local-first persistence</p>
+    </div>
+  </footer>
+
+  <!-- Modular ES6 Scripts (Strict load order, zero inline JS) -->
+  <script src="js/security.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engines.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
